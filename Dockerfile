@@ -5,7 +5,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/caffe-board .
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk --no-cache upgrade && apk --no-cache add tini ca-certificates
 RUN addgroup -S app && adduser -S -G app app
 WORKDIR /app
